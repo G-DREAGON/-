@@ -1,0 +1,429 @@
+{
+  "ok": true,
+  "checks": [
+    "initial state and level loaded",
+    "hero and enemy artwork rendered",
+    "missing-slot validation blocks run",
+    "click-to-select chooses a block",
+    "click-to-place fills an empty slot",
+    "clicking a filled slot removes it",
+    "real pointer drag builds level-1 program",
+    "level 1 first run damages enemy and enemy takes its turn",
+    "level 1 is completed by sequence program",
+    "wrong block type is rejected before execution",
+    "clear button empties the current code",
+    "real pointer drag builds level-2 repeat program",
+    "level 2 is completed by repeat program",
+    "real pointer drag builds level-3 condition program",
+    "boss takes 12 damage then jumps out of range",
+    "false condition takes else branch and enemy acts",
+    "level 3 condition program clears final boss",
+    "final modal restarts the game cleanly",
+    "no browser runtime or console errors"
+  ],
+  "layouts": [
+    {
+      "label": "desktop-1280-initial",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "documentScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "offenders": [],
+      "clippedText": [],
+      "keyRects": {
+        "topbar": {
+          "left": 16,
+          "right": 1264,
+          "top": 12,
+          "bottom": 69,
+          "width": 1248,
+          "height": 57
+        },
+        "stage": {
+          "left": 16,
+          "right": 1264,
+          "top": 79,
+          "bottom": 343,
+          "width": 1248,
+          "height": 264
+        },
+        "workbench": {
+          "left": 16,
+          "right": 1264,
+          "top": 353,
+          "bottom": 710,
+          "width": 1248,
+          "height": 357
+        },
+        "runBtn": {
+          "left": 1135,
+          "right": 1251,
+          "top": 379,
+          "bottom": 417,
+          "width": 116,
+          "height": 38
+        },
+        "palette": {
+          "left": 29,
+          "right": 1251,
+          "top": 645,
+          "bottom": 697,
+          "width": 1222,
+          "height": 52
+        },
+        "enemy": {
+          "left": 862,
+          "right": 1015,
+          "top": 164,
+          "bottom": 329,
+          "width": 154,
+          "height": 166
+        },
+        "hero": {
+          "left": 220,
+          "right": 363,
+          "top": 144,
+          "bottom": 332,
+          "width": 143,
+          "height": 187
+        }
+      }
+    },
+    {
+      "label": "desktop-1280-level3",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "documentScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "offenders": [],
+      "clippedText": [],
+      "keyRects": {
+        "topbar": {
+          "left": 16,
+          "right": 1264,
+          "top": 12,
+          "bottom": 69,
+          "width": 1248,
+          "height": 57
+        },
+        "stage": {
+          "left": 16,
+          "right": 1264,
+          "top": 79,
+          "bottom": 343,
+          "width": 1248,
+          "height": 264
+        },
+        "workbench": {
+          "left": 16,
+          "right": 1264,
+          "top": 353,
+          "bottom": 780,
+          "width": 1248,
+          "height": 427
+        },
+        "runBtn": {
+          "left": 1135,
+          "right": 1251,
+          "top": 379,
+          "bottom": 417,
+          "width": 116,
+          "height": 38
+        },
+        "palette": {
+          "left": 29,
+          "right": 1251,
+          "top": 715,
+          "bottom": 767,
+          "width": 1222,
+          "height": 52
+        },
+        "enemy": {
+          "left": 855,
+          "right": 1022,
+          "top": 152,
+          "bottom": 329,
+          "width": 166,
+          "height": 177
+        },
+        "hero": {
+          "left": 568,
+          "right": 712,
+          "top": 144,
+          "bottom": 332,
+          "width": 143,
+          "height": 187
+        }
+      }
+    },
+    {
+      "label": "mobile-390-level1",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "documentScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "offenders": [],
+      "clippedText": [],
+      "keyRects": {
+        "topbar": {
+          "left": 8,
+          "right": 382,
+          "top": 7,
+          "bottom": 81,
+          "width": 374,
+          "height": 74
+        },
+        "stage": {
+          "left": 8,
+          "right": 382,
+          "top": 88,
+          "bottom": 306,
+          "width": 374,
+          "height": 218
+        },
+        "workbench": {
+          "left": 8,
+          "right": 382,
+          "top": 313,
+          "bottom": 691,
+          "width": 374,
+          "height": 378
+        },
+        "runBtn": {
+          "left": 155,
+          "right": 373,
+          "top": 385,
+          "bottom": 419,
+          "width": 218,
+          "height": 34
+        },
+        "palette": {
+          "left": 17,
+          "right": 373,
+          "top": 604,
+          "bottom": 682,
+          "width": 356,
+          "height": 78
+        },
+        "enemy": {
+          "left": 234,
+          "right": 334,
+          "top": 181,
+          "bottom": 293,
+          "width": 100,
+          "height": 112
+        },
+        "hero": {
+          "left": 44,
+          "right": 138,
+          "top": 169,
+          "bottom": 295,
+          "width": 94,
+          "height": 126
+        }
+      }
+    },
+    {
+      "label": "mobile-390-level2",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "documentScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "offenders": [],
+      "clippedText": [],
+      "keyRects": {
+        "topbar": {
+          "left": 8,
+          "right": 382,
+          "top": 7,
+          "bottom": 81,
+          "width": 374,
+          "height": 74
+        },
+        "stage": {
+          "left": 8,
+          "right": 382,
+          "top": 88,
+          "bottom": 306,
+          "width": 374,
+          "height": 218
+        },
+        "workbench": {
+          "left": 8,
+          "right": 382,
+          "top": 313,
+          "bottom": 733,
+          "width": 374,
+          "height": 420
+        },
+        "runBtn": {
+          "left": 155,
+          "right": 373,
+          "top": 385,
+          "bottom": 419,
+          "width": 218,
+          "height": 34
+        },
+        "palette": {
+          "left": 17,
+          "right": 373,
+          "top": 604,
+          "bottom": 724,
+          "width": 356,
+          "height": 120
+        },
+        "enemy": {
+          "left": 234,
+          "right": 334,
+          "top": 181,
+          "bottom": 293,
+          "width": 100,
+          "height": 112
+        },
+        "hero": {
+          "left": 148,
+          "right": 242,
+          "top": 169,
+          "bottom": 295,
+          "width": 94,
+          "height": 126
+        }
+      }
+    },
+    {
+      "label": "mobile-390-level3",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "documentScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "offenders": [],
+      "clippedText": [],
+      "keyRects": {
+        "topbar": {
+          "left": 8,
+          "right": 382,
+          "top": 7,
+          "bottom": 81,
+          "width": 374,
+          "height": 74
+        },
+        "stage": {
+          "left": 8,
+          "right": 382,
+          "top": 88,
+          "bottom": 306,
+          "width": 374,
+          "height": 218
+        },
+        "workbench": {
+          "left": 8,
+          "right": 382,
+          "top": 313,
+          "bottom": 791,
+          "width": 374,
+          "height": 478
+        },
+        "runBtn": {
+          "left": 155,
+          "right": 373,
+          "top": 385,
+          "bottom": 419,
+          "width": 218,
+          "height": 34
+        },
+        "palette": {
+          "left": 17,
+          "right": 373,
+          "top": 662,
+          "bottom": 782,
+          "width": 356,
+          "height": 120
+        },
+        "enemy": {
+          "left": 230,
+          "right": 338,
+          "top": 174,
+          "bottom": 293,
+          "width": 108,
+          "height": 119
+        },
+        "hero": {
+          "left": 148,
+          "right": 242,
+          "top": 169,
+          "bottom": 295,
+          "width": 94,
+          "height": 126
+        }
+      }
+    },
+    {
+      "label": "mobile-360-level3",
+      "innerWidth": 360,
+      "innerHeight": 800,
+      "documentScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "offenders": [],
+      "clippedText": [],
+      "keyRects": {
+        "topbar": {
+          "left": 8,
+          "right": 352,
+          "top": 7,
+          "bottom": 81,
+          "width": 344,
+          "height": 74
+        },
+        "stage": {
+          "left": 8,
+          "right": 352,
+          "top": 88,
+          "bottom": 306,
+          "width": 344,
+          "height": 218
+        },
+        "workbench": {
+          "left": 8,
+          "right": 352,
+          "top": 313,
+          "bottom": 791,
+          "width": 344,
+          "height": 478
+        },
+        "runBtn": {
+          "left": 155,
+          "right": 343,
+          "top": 385,
+          "bottom": 419,
+          "width": 188,
+          "height": 34
+        },
+        "palette": {
+          "left": 17,
+          "right": 343,
+          "top": 662,
+          "bottom": 782,
+          "width": 326,
+          "height": 120
+        },
+        "enemy": {
+          "left": 208,
+          "right": 316,
+          "top": 174,
+          "bottom": 293,
+          "width": 108,
+          "height": 119
+        },
+        "hero": {
+          "left": 133,
+          "right": 227,
+          "top": 169,
+          "bottom": 295,
+          "width": 94,
+          "height": 126
+        }
+      }
+    }
+  ],
+  "runtimeErrors": []
+}

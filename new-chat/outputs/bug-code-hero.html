@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代码小英雄 · C++ 条件挑战</title>
+<style>
+  :root {
+    --ink: #20304a;
+    --ink-soft: #586a82;
+    --line: #cfdce8;
+    --paper: #ffffff;
+    --paper-soft: #f7fbfb;
+    --sky: #2f7df6;
+    --sky-deep: #174fa6;
+    --green: #15a878;
+    --green-deep: #087252;
+    --yellow: #ffd447;
+    --yellow-deep: #bd8715;
+    --coral: #ff6f59;
+    --coral-deep: #b93d2c;
+    --violet: #8357df;
+    --code-bg: #15243a;
+    --code-panel: #1a2c45;
+    --code-line: #253a57;
+    --code-text: #e7f1fb;
+    --code-dim: #6f8aa9;
+    --shadow: rgba(32, 48, 74, .14);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body {
+    min-width: 1080px;
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(44, 112, 102, .12) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      linear-gradient(135deg, #eaf7f1 0%, #fbf7e8 50%, #edf4fb 100%);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow-x: hidden;
+  }
+  button { font: inherit; color: inherit; }
+  button:focus-visible, .code-slot:focus-visible {
+    outline: 3px solid #1757b2;
+    outline-offset: 2px;
+  }
+  .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .ic {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .app {
+    width: min(100%, 1380px);
+    min-height: 720px;
+    height: 100vh;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-rows: auto clamp(232px, 31vh, 314px) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .topbar {
+    min-height: 56px;
+    padding: 7px 10px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px var(--shadow);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: max-content;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: #332400;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 0 3px 0 var(--yellow-deep);
+  }
+  .brand-mark .ic { width: 22px; height: 22px; stroke-width: 2.5; }
+  .brand-name { font-size: 17px; font-weight: 900; line-height: 1.05; }
+  .brand-sub { margin-top: 2px; color: var(--ink-soft); font-size: 10.5px; font-weight: 700; line-height: 1; }
+
+  .level-strip {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 14px 3px 4px;
+    background: #f8fbfd;
+    border: 1px solid #d5e1ec;
+    border-radius: 8px;
+  }
+  .level-no {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--sky);
+    border: 2px solid #183d77;
+    border-radius: 7px;
+    box-shadow: 0 2px 0 var(--sky-deep);
+    font: 900 13px "Consolas", monospace;
+  }
+  .level-copy { display: flex; flex-direction: column; line-height: 1.1; white-space: nowrap; }
+  .level-copy b { font-size: 12.5px; font-weight: 900; }
+  .level-copy span { margin-top: 3px; color: var(--ink-soft); font-size: 10px; font-weight: 700; }
+
+  .top-tools { justify-self: end; display: flex; align-items: center; gap: 7px; }
+  .objective-chip {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    color: #175a46;
+    background: #eaf9f3;
+    border: 1px solid #b5e3d2;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .objective-chip .ic { width: 16px; height: 16px; color: #10936c; }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform .12s, border-color .12s, background .12s, color .12s;
+  }
+  .icon-btn:hover { color: var(--sky-deep); border-color: #8fb8ee; background: #f4f9ff; }
+  .icon-btn:active { transform: translateY(1px); }
+
+  .stage {
+    position: relative;
+    overflow: hidden;
+    background: #7cdcf7;
+    border: 2px solid rgba(32, 48, 74, .22);
+    border-radius: 8px;
+    box-shadow: 0 7px 20px var(--shadow);
+    isolation: isolate;
+  }
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0);
+  }
+  .stage.denied::after { animation: stageDenied .42s ease-out; }
+  .stage.strike::after { animation: stageStrike .44s ease-out; }
+
+  .scene-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+  }
+  .sky-fill { fill: url(#skyGrad); }
+  .sun-disc { fill: #ffe16a; opacity: .94; }
+  .sun-ring { fill: none; stroke: #ffe16a; stroke-width: 10; opacity: .24; }
+  .cloud-shape { fill: #fff; opacity: .92; }
+  .cloud-a { animation: cloudDrift 11s ease-in-out infinite alternate; }
+  .cloud-b { animation: cloudDrift 15s ease-in-out -5s infinite alternate-reverse; }
+  .hill-far-shape { fill: #a9e2ca; }
+  .hill-near-shape { fill: #62cc7f; }
+  .ground-shape { fill: #3eaa6b; }
+  .path-shape { fill: #f4d37a; opacity: .9; }
+  .tree-trunk { fill: #8c5d3d; }
+  .tree-crown { fill: #2f9b6a; }
+  .tree-light { fill: #63cd8d; }
+  .scene-code { fill: #fff; opacity: .45; font: 900 34px "Consolas", monospace; }
+  .scene-code.small { font-size: 22px; opacity: .36; }
+  .code-float-a { animation: codeFloat 5.5s ease-in-out infinite alternate; }
+  .code-float-b { animation: codeFloat 7s ease-in-out -2s infinite alternate-reverse; }
+  .flower { fill: #fff3a8; }
+  .flower-center { fill: #f27760; }
+  .bush-shape { fill: #2f9766; opacity: .86; }
+
+  .stage-header {
+    position: absolute;
+    z-index: 12;
+    top: 9px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .stage-tag, .battle-status {
+    height: 31px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    color: var(--ink);
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid rgba(32, 48, 74, .2);
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(32, 48, 74, .12);
+    backdrop-filter: blur(6px);
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .stage-badge {
+    padding: 2px 7px;
+    color: #fff;
+    background: var(--ink);
+    border-radius: 5px;
+    font-size: 10.5px;
+  }
+  .battle-status { color: #485c75; }
+  .battle-status .status-dot {
+    width: 8px;
+    height: 8px;
+    background: #6f9cca;
+    border: 1px solid #40688f;
+    border-radius: 50%;
+  }
+  .battle-status.ready .status-dot { background: var(--yellow); border-color: #9c6f08; }
+  .battle-status.warn { color: #9a3d2c; background: #fff0ed; border-color: #efb9ae; }
+  .battle-status.warn .status-dot { background: var(--coral); border-color: #8f2d20; }
+  .battle-status.charged, .battle-status.attack { color: #155b93; background: #edf8ff; border-color: #abd7f6; }
+  .battle-status.charged .status-dot, .battle-status.attack .status-dot { background: #43c7ff; border-color: #175b85; box-shadow: 0 0 0 3px rgba(67, 199, 255, .2); }
+  .battle-status.victory { color: #126248; background: #e9faf3; border-color: #a6dfca; }
+  .battle-status.victory .status-dot { background: #1bb17e; border-color: #0c6e50; }
+
+  .fx-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .duel-beam {
+    position: absolute;
+    z-index: 8;
+    left: 28%;
+    top: 54%;
+    width: 46%;
+    height: 7px;
+    opacity: 0;
+    transform: rotate(-2deg) scaleX(.05);
+    transform-origin: left center;
+    pointer-events: none;
+    background: linear-gradient(90deg, #7df4ff 0%, #fff 38%, #ffe56d 72%, #ff7b8e 100%);
+    border: 1px solid rgba(32, 48, 74, .35);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(125, 244, 255, .95), 0 0 28px rgba(255, 230, 109, .64);
+  }
+  .stage.charged .duel-beam { animation: castBeam .62s ease-out; }
+  .cast-sigil {
+    position: absolute;
+    z-index: 8;
+    left: 28%;
+    top: 44%;
+    width: 66px;
+    height: 66px;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(45deg) scale(.3);
+    pointer-events: none;
+    color: #fff;
+    background: #2d75d6;
+    border: 3px solid #fff;
+    border-radius: 14px;
+    box-shadow: 0 0 0 3px rgba(41, 114, 214, .28), 0 0 20px rgba(125, 244, 255, .85);
+  }
+  .cast-sigil span {
+    transform: rotate(-45deg);
+    font: 900 20px "Consolas", monospace;
+    text-shadow: 0 2px 0 rgba(20, 44, 78, .4);
+  }
+  .stage.charged .cast-sigil { animation: castSigil .62s cubic-bezier(.2, .9, .3, 1); }
+
+  .actor {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+    transition: left .43s cubic-bezier(.22, .82, .28, 1);
+    will-change: left;
+  }
+  .actor.no-transition { transition: none !important; }
+  .hero-actor {
+    left: 22%;
+    bottom: 3%;
+    z-index: 4;
+    width: clamp(106px, 10.5vw, 148px);
+  }
+  .hero-actor.advancing { left: 61%; }
+  .enemy-actor {
+    left: 75%;
+    bottom: 3.5%;
+    z-index: 3;
+    width: clamp(106px, 10.8vw, 152px);
+  }
+  .actor-art {
+    position: relative;
+    width: 100%;
+    transform-origin: 50% 100%;
+  }
+  .hero-svg, .enemy-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .hero-actor.powered .hero-svg { filter: drop-shadow(0 0 11px rgba(125, 244, 255, .95)); }
+  .hero-plate {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: -4px;
+    padding: 3px 10px;
+    color: #fff;
+    background: #245cc2;
+    border: 1.5px solid #172e53;
+    border-radius: 8px;
+    box-shadow: 0 2px 0 rgba(20, 40, 73, .28);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .hero-plate small {
+    padding: 1px 4px;
+    color: #3a2a00;
+    background: var(--yellow);
+    border-radius: 4px;
+    font-size: 8.5px;
+    font-weight: 900;
+  }
+  .enemy-plate {
+    position: relative;
+    z-index: 3;
+    width: 142px;
+    max-width: 148%;
+    margin-bottom: -4px;
+    padding: 4px 8px 5px;
+    background: rgba(255, 255, 255, .94);
+    border: 1.5px solid rgba(32, 48, 74, .35);
+    border-radius: 8px;
+    box-shadow: 0 2px 0 rgba(32, 48, 74, .16);
+    backdrop-filter: blur(4px);
+    transition: opacity .2s, transform .2s;
+  }
+  .enemy-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 3px;
+    font-size: 10.5px;
+    font-weight: 900;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .enemy-meta span:first-child { display: inline-flex; align-items: center; gap: 4px; }
+  .enemy-meta .ic { width: 12px; height: 12px; color: #ce493f; stroke-width: 2.6; }
+  .enemy-meta span:last-child { color: var(--ink-soft); font-size: 9.5px; font-variant-numeric: tabular-nums; }
+  .hp-track {
+    height: 7px;
+    overflow: hidden;
+    background: #e3e9ef;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 2px rgba(32, 48, 74, .13);
+  }
+  .hp-track > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff9a51 0%, #ff5769 100%);
+    border-radius: 4px;
+    transition: width .38s ease;
+  }
+  .enemy-actor[data-bug="1"] {
+    --bug-body: #f36c58;
+    --bug-belly: #ffd166;
+    --bug-spot: #ff9c49;
+    --bug-accent: #ffe06a;
+  }
+  .bug-mark {
+    fill: #523041;
+    font: 900 17px "Consolas", "Microsoft YaHei", monospace;
+    text-anchor: middle;
+  }
+
+  .hero-actor .actor-art { animation: heroIdle 2.6s ease-in-out infinite alternate; }
+  .enemy-actor .actor-art { animation: enemyIdle 3s ease-in-out infinite alternate; }
+  .hero-actor.attacking .actor-art { animation: heroAttack .5s cubic-bezier(.2, .85, .3, 1); }
+  .enemy-actor.hit .actor-art { animation: enemyHit .4s ease; filter: brightness(1.35) saturate(.8); }
+  .enemy-actor.taunting .actor-art { animation: enemyTaunt .58s ease; }
+  .enemy-actor.spawning .actor-art { animation: enemySpawn .48s cubic-bezier(.2, 1.2, .35, 1); }
+  .enemy-actor.defeated .actor-art { animation: enemyDefeat .62s ease forwards; }
+  .enemy-actor.defeated .enemy-plate { opacity: 0; transform: translateY(-8px) scale(.92); }
+  .slash-fx {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    top: 47%;
+    width: 134%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    opacity: 0;
+    border: 11px solid transparent;
+    border-top-color: #fff;
+    border-right-color: #79f4ff;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 7px rgba(121, 244, 255, .95));
+    transform: translate(-50%, -50%) rotate(-55deg) scale(.25);
+  }
+  .enemy-actor.slashed .slash-fx { animation: slashPop .46s ease-out; }
+
+  .float-text {
+    position: absolute;
+    z-index: 13;
+    transform: translate(-50%, -50%);
+    color: #ffe45c;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    -webkit-text-stroke: 2px #26334d;
+    text-shadow: 0 3px 0 rgba(32, 48, 74, .26);
+    animation: floatUp .95s cubic-bezier(.18, .8, .32, 1) forwards;
+  }
+  .float-text.truth { color: #9ff7ff; font-size: 23px; }
+  .float-text.power { font-size: 31px; color: #fff4a7; }
+  .burst-bit {
+    position: absolute;
+    z-index: 11;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    animation: burstOut .8s cubic-bezier(.15, .75, .35, 1) forwards;
+  }
+
+  .workbench {
+    min-height: 0;
+    padding: 11px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: rgba(255, 255, 255, .95);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 7px 22px var(--shadow);
+  }
+  .workbench-head {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .mission-block { min-width: 0; }
+  .mission-kicker {
+    display: inline-block;
+    margin-bottom: 1px;
+    color: #196b52;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: .04em;
+  }
+  .mission-block h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .mission-block p {
+    margin: 2px 0 0;
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .workbench-actions { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+  .soft-btn, .submit-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform .12s, background .12s, box-shadow .12s, opacity .12s, border-color .12s;
+  }
+  .soft-btn {
+    color: var(--ink-soft);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 0 #d5e0e9;
+  }
+  .soft-btn .ic { width: 15px; height: 15px; }
+  .soft-btn:hover { color: var(--sky-deep); border-color: #9fc3ef; background: #f6faff; }
+  .soft-btn.active { color: #755006; background: #fff7d9; border-color: #dfb94b; }
+  .soft-btn:active { transform: translateY(2px); box-shadow: none; }
+  .soft-btn:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+
+  .workspace-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.68fr) minmax(324px, .82fr);
+    gap: 10px;
+  }
+  .code-panel, .options-panel {
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .code-panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--code-bg);
+    border: 2px solid #0d1a2c;
+    box-shadow: 0 4px 0 #0e1c31;
+  }
+  .code-panel.error { border-color: #d94f47; box-shadow: 0 4px 0 #8f2b26, 0 0 0 3px rgba(231, 79, 71, .12); }
+  .code-panel.success { border-color: #2cc391; box-shadow: 0 4px 0 #087252, 0 0 0 3px rgba(37, 190, 142, .14); }
+  .panel-head {
+    height: 32px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .code-head {
+    color: #9bb1cb;
+    background: #101d30;
+    border-bottom: 1px solid #273a55;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+  .file-name { display: inline-flex; align-items: center; gap: 6px; color: #d9e7f7; }
+  .file-name .ic { width: 14px; height: 14px; color: #70d4ff; stroke-width: 2.4; }
+  .lang-chip {
+    padding: 2px 6px;
+    color: #ffe375;
+    background: #263850;
+    border: 1px solid #3d5573;
+    border-radius: 4px;
+    font: 800 9.5px "Consolas", monospace;
+  }
+  .cpp-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 5px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #48617e #142239;
+  }
+  .code-line {
+    min-height: 19px;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    padding-right: 10px;
+    color: var(--code-text);
+    font: 500 13px/19px "Consolas", "Courier New", monospace;
+    white-space: pre;
+    transition: background .2s;
+  }
+  .code-line.target { background: rgba(83, 139, 210, .11); }
+  .code-line.target.error { background: rgba(224, 80, 72, .14); }
+  .code-line.target.success { background: rgba(36, 184, 137, .14); }
+  .ln {
+    padding-right: 9px;
+    color: #506b8a;
+    font-size: 10.5px;
+    text-align: right;
+    user-select: none;
+  }
+  .lc { min-width: 0; }
+  .tok-pre { color: #d88df7; }
+  .tok-kw { color: #7bd5ff; font-weight: 800; }
+  .tok-type { color: #73e2cf; }
+  .tok-num { color: #ffd66e; }
+  .tok-str { color: #b7e778; }
+  .tok-punc { color: #9eb1c8; }
+  .tok-comment { color: #7189a5; font-style: italic; }
+
+  .code-slot {
+    height: 25px;
+    min-width: 122px;
+    max-width: 176px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 0 3px;
+    padding: 0 8px;
+    vertical-align: baseline;
+    color: #283b55;
+    background: #fff;
+    border: 2px dashed #8fa9c4;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px #edf5fc;
+    font: 900 12px "Consolas", "Microsoft YaHei", monospace;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform .14s, background .14s, border-color .14s, box-shadow .14s, color .14s;
+  }
+  .code-slot .ic { width: 12px; height: 12px; stroke-width: 2.8; }
+  .code-slot:hover { color: #1559ae; background: #f2f9ff; border-color: #4d91df; }
+  .code-slot.filled {
+    min-width: 142px;
+    justify-content: space-between;
+    color: #fff;
+    background: #347bdc;
+    border-style: solid;
+    border-color: #9fd3ff;
+    box-shadow: 0 2px 0 #194f96;
+    font-size: 12.5px;
+  }
+  .code-slot.filled .slot-x { margin-left: 8px; font: 900 14px/1 sans-serif; opacity: .72; }
+  .code-slot.filled:hover .slot-x { opacity: 1; }
+  .code-slot.correct {
+    color: #123f31;
+    background: #55dfac;
+    border-color: #d7fff1;
+    box-shadow: 0 2px 0 #08785a, 0 0 0 3px rgba(82, 223, 172, .2);
+  }
+  .code-slot.invalid {
+    color: #6d211a;
+    background: #ffd4ce;
+    border-color: #ff9d90;
+    box-shadow: 0 2px 0 #b93d31;
+    animation: slotShake .42s ease;
+  }
+
+  .options-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px 9px;
+    background: #f8fbfd;
+    border: 1px solid #d6e2ed;
+  }
+  .options-head {
+    height: 34px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .options-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 900;
+  }
+  .options-title .ic { width: 14px; height: 14px; color: #2a6abe; stroke-width: 2.5; }
+  .options-note { color: #7a8ea5; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+  .options-list {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .code-option {
+    --opt-accent: #4e7fe8;
+    --opt-soft: #eaf1ff;
+    position: relative;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 34px 5px 9px;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid #cfdae7;
+    border-left: 5px solid var(--opt-accent);
+    border-radius: 8px;
+    box-shadow: 0 3px 0 #d6e0e9, 0 5px 10px rgba(32, 48, 74, .08);
+    cursor: pointer;
+    text-align: left;
+    transition: transform .12s, box-shadow .12s, border-color .12s, background .12s;
+  }
+  .code-option[data-option="assign"] { --opt-accent: #e99a2f; --opt-soft: #fff5df; }
+  .code-option[data-option="notEqual"] { --opt-accent: #8b62dc; --opt-soft: #f2edff; }
+  .code-option:hover { transform: translateY(-2px); border-color: #8db4e5; box-shadow: 0 5px 0 #d2dde7, 0 8px 14px rgba(32, 48, 74, .12); }
+  .code-option:active { transform: translateY(2px); box-shadow: 0 1px 0 #d2dde7; }
+  .option-index {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    color: var(--opt-accent);
+    background: var(--opt-soft);
+    border: 1px solid color-mix(in srgb, var(--opt-accent) 40%, #fff);
+    border-radius: 5px;
+    font: 900 10.5px "Consolas", monospace;
+  }
+  .option-copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .option-copy code {
+    overflow: hidden;
+    color: #1e3554;
+    font: 900 13.5px/1.15 "Consolas", "Courier New", monospace;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .option-copy small { color: #74869c; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+  .option-mark {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    width: 19px;
+    height: 19px;
+    display: grid;
+    place-items: center;
+    color: #a4b3c3;
+    background: #f2f6f9;
+    border: 1.5px solid #cfdbe6;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .code-option.selected {
+    background: var(--opt-soft);
+    border-color: #2f7df6;
+    box-shadow: 0 0 0 3px rgba(47, 125, 246, .14), 0 3px 0 #b8cbe3;
+  }
+  .code-option.selected .option-mark { color: #fff; background: #2f7df6; border-color: #174fa6; }
+  .code-option.correct {
+    background: #e8faf4;
+    border-color: #1aad7d;
+    box-shadow: 0 0 0 3px rgba(26, 173, 125, .15), 0 3px 0 #a8dbc9;
+  }
+  .code-option.correct .option-mark { color: #fff; background: var(--green); border-color: var(--green-deep); }
+  .code-option.correct .option-index { color: #fff; background: var(--green); border-color: var(--green-deep); }
+  .code-option.invalid {
+    background: #fff0ee;
+    border-color: #de554c;
+    box-shadow: 0 0 0 3px rgba(222, 85, 76, .13), 0 3px 0 #e0aca7;
+    animation: optionShake .42s ease;
+  }
+  .code-option.invalid .option-mark { color: #fff; background: #de554c; border-color: #9d2f27; }
+  .code-option:disabled { cursor: default; }
+  .code-option:disabled:not(.selected):not(.correct) { opacity: .58; }
+  .code-option:disabled:hover { transform: none; }
+
+  .workbench-foot {
+    min-height: 36px;
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+  }
+  .feedback-bar {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    color: #40536b;
+    background: #f3f8fc;
+    border: 1px solid #d5e3ef;
+    border-left: 4px solid #6d9dca;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .feedback-bar .ic { width: 16px; height: 16px; stroke-width: 2.4; }
+  .feedback-bar p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .feedback-bar.hint { color: #6b4c06; background: #fff8df; border-color: #ebd07b; border-left-color: #e1ab27; }
+  .feedback-bar.success { color: #10654a; background: #eafaf4; border-color: #b5e5d2; border-left-color: #16a877; }
+  .feedback-bar.error { color: #8b2e28; background: #fff0ee; border-color: #f1c2bc; border-left-color: #e5564e; }
+  .submit-btn {
+    min-width: 168px;
+    padding: 0 16px;
+    color: #fff;
+    background: var(--green);
+    border: 2px solid #075a3e;
+    box-shadow: 0 4px 0 var(--green-deep);
+    font-size: 13px;
+  }
+  .submit-btn .ic { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; }
+  .submit-btn:hover { background: #18b882; }
+  .submit-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-deep); }
+  .submit-btn.running { animation: buttonPulse .6s ease-in-out infinite alternate; }
+  .submit-btn:disabled { cursor: default; opacity: .72; transform: translateY(3px); box-shadow: 0 1px 0 var(--green-deep); }
+  .submit-btn.complete { color: #144b3a; background: #a8f0d6; border-color: #2b9d77; box-shadow: 0 1px 0 #167d60; opacity: 1; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(25, 39, 60, .56);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal-backdrop.show { opacity: 1; }
+  .modal {
+    position: relative;
+    width: min(440px, 100%);
+    max-height: calc(100vh - 36px);
+    overflow: auto;
+    padding: 23px 24px 20px;
+    text-align: center;
+    background: #fffdf8;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 0 9px 0 rgba(20, 34, 55, .24), 0 28px 70px rgba(10, 24, 43, .34);
+    transform: translateY(12px) scale(.96);
+    transition: transform .24s cubic-bezier(.2, 1.2, .35, 1);
+  }
+  .modal-backdrop.show .modal { transform: translateY(0) scale(1); }
+  .modal-close {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: #6a7c92;
+    background: #f2f6f8;
+    border: 1px solid #d3dee8;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .modal-close:hover { color: var(--ink); background: #e8f0f6; }
+  .modal-close .ic { width: 15px; height: 15px; }
+  .modal-emblem {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 9px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--green);
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: 0 5px 0 var(--green-deep);
+  }
+  .modal-emblem .ic { width: 36px; height: 36px; stroke-width: 2.8; }
+  .modal-kicker { display: block; color: #167a5b; font-size: 10.5px; font-weight: 900; letter-spacing: .08em; }
+  .modal h2 { margin: 5px 0 6px; font-size: 25px; font-weight: 900; line-height: 1.2; }
+  .modal p { margin: 0 auto; max-width: 356px; color: var(--ink-soft); font-size: 13px; font-weight: 600; line-height: 1.6; }
+  .modal-code {
+    margin: 11px auto 2px;
+    padding: 8px 11px;
+    color: #dbe9f8;
+    background: #15243a;
+    border: 1px solid #0d192a;
+    border-radius: 7px;
+    font: 800 12.5px "Consolas", monospace;
+    text-align: left;
+  }
+  .modal-code .kw { color: #7bd5ff; }
+  .modal-code .ok { color: #73e2cf; }
+  .modal-code .answer { color: #ffd66e; }
+  .modal-stars {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin: 11px 0 2px;
+  }
+  .modal-star {
+    width: 29px;
+    height: 29px;
+    color: #ffc632;
+    fill: currentColor;
+    stroke: #966d0a;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 2px 0 rgba(150, 109, 10, .28));
+    animation: starIn .34s cubic-bezier(.2, 1.4, .4, 1) both;
+  }
+  .modal-star:nth-child(2) { animation-delay: .08s; }
+  .modal-star:nth-child(3) { animation-delay: .16s; }
+  .modal-rewards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .reward-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 27px;
+    padding: 0 9px;
+    color: #195a48;
+    background: #e8f8f1;
+    border: 1px solid #b9e2d1;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 900;
+  }
+  .reward-chip.blue { color: #174e93; background: #eaf4ff; border-color: #bdd9f8; }
+  .reward-chip .ic { width: 13px; height: 13px; stroke-width: 2.6; }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .modal-btn {
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .modal-primary {
+    color: #fff;
+    background: var(--green);
+    border: 2px solid #075a3e;
+    box-shadow: 0 4px 0 var(--green-deep);
+  }
+  .modal-primary:hover { background: #18b984; }
+  .modal-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-deep); }
+  .modal-secondary {
+    color: var(--ink-soft);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 3px 0 #d5e0e9;
+  }
+  .modal-secondary:hover { color: var(--sky-deep); border-color: #9fc3ef; background: #f6faff; }
+  .modal-btn .ic { width: 16px; height: 16px; }
+
+  @keyframes cloudDrift { from { transform: translateX(-14px); } to { transform: translateX(16px); } }
+  @keyframes codeFloat { from { transform: translateY(-4px); } to { transform: translateY(7px); } }
+  @keyframes heroIdle { from { transform: translateY(0) rotate(-.7deg); } to { transform: translateY(-3px) rotate(.7deg); } }
+  @keyframes enemyIdle { from { transform: translateY(0) scale(1, 1); } to { transform: translateY(-2px) scale(1.015, .985); } }
+  @keyframes heroAttack {
+    0% { transform: translateX(0) translateY(0) rotate(0); }
+    34% { transform: translateX(18px) translateY(-8px) rotate(-7deg) scale(1.06); }
+    55% { transform: translateX(35px) translateY(2px) rotate(12deg) scale(1.09); }
+    76% { transform: translateX(25px) translateY(-2px) rotate(6deg); }
+    100% { transform: translateX(0) rotate(0); }
+  }
+  @keyframes enemyHit {
+    0%, 100% { transform: translateX(0); }
+    18% { transform: translateX(15px) rotate(7deg) scale(1.05); }
+    42% { transform: translateX(-10px) rotate(-5deg); }
+    68% { transform: translateX(6px) rotate(2deg); }
+  }
+  @keyframes enemyTaunt {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    28% { transform: translateY(-8px) rotate(-5deg) scale(1.04); }
+    58% { transform: translateY(-3px) rotate(5deg); }
+  }
+  @keyframes enemySpawn {
+    0% { transform: translateY(22px) scale(.55); opacity: 0; }
+    70% { transform: translateY(-4px) scale(1.06); opacity: 1; }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes enemyDefeat {
+    0% { transform: scale(1) rotate(0); opacity: 1; }
+    25% { transform: scale(1.18) rotate(-9deg); opacity: 1; filter: brightness(1.55); }
+    100% { transform: scale(.34) translateY(22px) rotate(18deg); opacity: 0; filter: brightness(1.7); }
+  }
+  @keyframes slashPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) rotate(-85deg) scale(.16); }
+    24% { opacity: 1; transform: translate(-50%, -50%) rotate(-20deg) scale(1.12); }
+    100% { opacity: 0; transform: translate(-50%, -50%) rotate(34deg) scale(1.38); }
+  }
+  @keyframes castSigil {
+    0% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scale(.25); }
+    32% { opacity: 1; transform: translate(-50%, -50%) rotate(90deg) scale(1.08); }
+    72% { opacity: 1; transform: translate(-50%, -50%) rotate(145deg) scale(.96); }
+    100% { opacity: 0; transform: translate(-50%, -50%) rotate(190deg) scale(1.3); }
+  }
+  @keyframes castBeam {
+    0% { opacity: 0; transform: rotate(-2deg) scaleX(.04); }
+    28% { opacity: 1; transform: rotate(-2deg) scaleX(.55); }
+    54% { opacity: 1; transform: rotate(-2deg) scaleX(1); }
+    100% { opacity: 0; transform: rotate(-2deg) scaleX(1.08); }
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, -30%) scale(.55); }
+    18% { opacity: 1; transform: translate(-50%, -62%) scale(1.12); }
+    70% { opacity: 1; transform: translate(-50%, -118%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -168%) scale(.92); }
+  }
+  @keyframes burstOut {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); }
+    14% { opacity: 1; transform: translate(calc(var(--dx) * .14), calc(var(--dy) * .14)) rotate(30deg) scale(1.15); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(250deg) scale(.45); }
+  }
+  @keyframes slotShake {
+    0%, 100% { transform: translateX(0); }
+    22% { transform: translateX(-5px); }
+    48% { transform: translateX(5px); }
+    74% { transform: translateX(-3px); }
+  }
+  @keyframes optionShake {
+    0%, 100% { transform: translateX(0); }
+    24% { transform: translateX(6px); }
+    50% { transform: translateX(-5px); }
+    75% { transform: translateX(2px); }
+  }
+  @keyframes stageDenied {
+    0% { background: rgba(255, 111, 89, 0); }
+    28% { background: rgba(255, 111, 89, .22); }
+    100% { background: rgba(255, 111, 89, 0); }
+  }
+  @keyframes stageStrike {
+    0% { background: rgba(255, 255, 255, 0); }
+    26% { background: rgba(255, 255, 255, .72); }
+    54% { background: rgba(255, 230, 109, .28); }
+    100% { background: rgba(125, 244, 255, 0); }
+  }
+  @keyframes buttonPulse {
+    from { transform: translateY(3px) scale(1); }
+    to { transform: translateY(3px) scale(1.025); }
+  }
+  @keyframes starIn {
+    from { opacity: 0; transform: translateY(8px) scale(.45) rotate(-18deg); }
+    to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 5l-3 14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 6.5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M9.5 14.5a6 6 0 1 1 5 0c-.9.7-1.5 1.5-1.5 2.5h-2c0-1-.6-1.8-1.5-2.5Z"/><path d="M12 2v1M4.2 4.2l.8.8M19.8 4.2l-.8.8M2 11h1M21 11h1"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4-4 10-10 6 6-8 8H7Z"/><path d="m11 7 6 6M8 21h12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.94-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="m14.5 17.5-11.5-11.5V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="m8 2-2 3M16 2l2 3M9 7a3 3 0 0 1 6 0v1M6 11H3M21 11h-3M6 16H4M20 16h-2M8 20l-2 2M16 20l2 2"/><rect x="8" y="6" width="8" height="15" rx="4"/><path d="M8 11h8M8 16h8M12 6v15"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16ZM5 16l.6 1.6L7 18l-1.4.4L5 20l-.6-1.6L3 18l1.4-.4L5 16Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.7 1.2 6.6-5.9-3.1-5.9 3.1 1.2-6.6L2.5 9.4l6.6-.9L12 2.5Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.5 17.2A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.8L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ic"><use href="#i-code"/></svg></span>
+      <div>
+        <div class="brand-name">代码小英雄</div>
+        <div class="brand-sub">C++ BUG 清除计划</div>
+      </div>
+    </div>
+
+    <div class="level-strip" aria-label="当前关卡">
+      <span class="level-no">01</span>
+      <span class="level-copy">
+        <b>条件判断 · 找出正确表达式</b>
+        <span>单关挑战 / C++</span>
+      </span>
+    </div>
+
+    <div class="top-tools">
+      <span class="objective-chip"><svg class="ic"><use href="#i-target"/></svg>清除 BUG</span>
+      <button class="icon-btn" id="soundBtn" type="button" title="关闭声音" aria-label="关闭声音">
+        <svg class="ic"><use id="soundIcon" href="#i-volume"/></svg>
+      </button>
+      <button class="icon-btn" id="retryBtn" type="button" title="重新开始本关" aria-label="重新开始本关">
+        <svg class="ic"><use href="#i-rotate"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" aria-label="小码与 BUG 的战斗舞台">
+    <svg class="scene-art" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#78dcf8"/>
+          <stop offset="1" stop-color="#effdff"/>
+        </linearGradient>
+      </defs>
+      <rect class="sky-fill" width="1440" height="360"/>
+      <circle class="sun-ring" cx="1184" cy="75" r="66"/>
+      <circle class="sun-disc" cx="1184" cy="75" r="50"/>
+      <g class="cloud cloud-a">
+        <ellipse class="cloud-shape" cx="190" cy="71" rx="72" ry="25"/>
+        <circle class="cloud-shape" cx="160" cy="58" r="25"/>
+        <circle class="cloud-shape" cx="205" cy="53" r="32"/>
+        <circle class="cloud-shape" cx="239" cy="67" r="20"/>
+      </g>
+      <g class="cloud cloud-b">
+        <ellipse class="cloud-shape" cx="855" cy="61" rx="63" ry="21"/>
+        <circle class="cloud-shape" cx="830" cy="50" r="23"/>
+        <circle class="cloud-shape" cx="868" cy="43" r="29"/>
+        <circle class="cloud-shape" cx="900" cy="58" r="17"/>
+      </g>
+      <g class="code-float-a"><text class="scene-code" x="326" y="95">{ }</text></g>
+      <g class="code-float-b"><text class="scene-code small" x="1015" y="111">if</text></g>
+      <g class="code-float-a"><text class="scene-code small" x="634" y="80">==</text></g>
+      <path class="hill-far-shape" d="M0 238 C120 184 250 198 378 224 C515 252 602 188 744 198 C896 208 1010 255 1140 213 C1260 175 1368 198 1440 224 L1440 360 L0 360Z"/>
+      <g transform="translate(108 160)">
+        <rect class="tree-trunk" x="13" y="70" width="17" height="64" rx="7"/>
+        <circle class="tree-crown" cx="22" cy="60" r="38"/>
+        <circle class="tree-crown" cx="5" cy="77" r="25"/>
+        <circle class="tree-crown" cx="40" cy="80" r="27"/>
+        <circle class="tree-light" cx="14" cy="48" r="15"/>
+      </g>
+      <g transform="translate(1282 148)">
+        <rect class="tree-trunk" x="15" y="74" width="18" height="70" rx="7"/>
+        <circle class="tree-crown" cx="24" cy="63" r="42"/>
+        <circle class="tree-crown" cx="3" cy="84" r="27"/>
+        <circle class="tree-crown" cx="46" cy="87" r="29"/>
+        <circle class="tree-light" cx="13" cy="50" r="17"/>
+      </g>
+      <path class="hill-near-shape" d="M0 268 C144 222 306 240 458 272 C616 305 752 237 922 248 C1088 259 1200 306 1332 268 C1382 254 1418 250 1440 258 L1440 360 L0 360Z"/>
+      <path class="ground-shape" d="M0 304 C163 276 337 297 520 307 C742 320 866 285 1066 291 C1234 296 1328 322 1440 301 L1440 360 L0 360Z"/>
+      <path class="path-shape" d="M0 334 C242 305 422 342 699 323 C966 305 1166 330 1440 292 L1440 360 L0 360Z"/>
+      <g class="bush-shape">
+        <circle cx="344" cy="320" r="22"/><circle cx="368" cy="325" r="17"/><circle cx="324" cy="328" r="15"/>
+        <circle cx="1036" cy="318" r="20"/><circle cx="1060" cy="324" r="15"/>
+      </g>
+      <g>
+        <circle class="flower" cx="272" cy="315" r="6"/><circle class="flower-center" cx="272" cy="315" r="2.5"/>
+        <circle class="flower" cx="572" cy="301" r="6"/><circle class="flower-center" cx="572" cy="301" r="2.5"/>
+        <circle class="flower" cx="902" cy="292" r="6"/><circle class="flower-center" cx="902" cy="292" r="2.5"/>
+        <circle class="flower" cx="1212" cy="304" r="6"/><circle class="flower-center" cx="1212" cy="304" r="2.5"/>
+      </g>
+    </svg>
+
+    <div class="stage-header">
+      <div class="stage-tag">
+        <span class="stage-badge">第 1 关</span>
+        <span>条件判断</span>
+      </div>
+      <div class="battle-status" id="battleStatus">
+        <span class="status-dot"></span>
+        <span id="battleStatusText">等待提交代码</span>
+      </div>
+    </div>
+
+    <div class="duel-beam" aria-hidden="true"></div>
+    <div class="cast-sigil" aria-hidden="true"><span>==</span></div>
+
+    <div class="actor hero-actor" id="heroActor">
+      <div class="hero-plate"><span>小码</span><small>Lv.1</small></div>
+      <div class="actor-art" id="heroArt">
+        <svg class="hero-svg" viewBox="0 0 160 190" role="img" aria-label="小英雄小码">
+          <ellipse cx="80" cy="175" rx="47" ry="10" fill="#1e6b4a" opacity=".2"/>
+          <path d="M57 92 C35 96 25 125 21 148 C36 146 47 137 60 132 C56 119 57 104 64 97 Z" fill="#ff7a59" stroke="#20304a" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M31 140 C37 124 44 112 53 104" fill="none" stroke="#ffb199" stroke-width="4.5" stroke-linecap="round"/>
+          <rect x="60" y="133" width="18" height="28" rx="9" fill="#254aa5" stroke="#20304a" stroke-width="4"/>
+          <rect x="82" y="133" width="18" height="28" rx="9" fill="#254aa5" stroke="#20304a" stroke-width="4"/>
+          <path d="M58 154h22v9c0 6-5 9-13 9H46c-3 0-4-2-2-5l9-9c1-2 3-4 5-4Z" fill="#ffd447" stroke="#20304a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M80 154h22c2 0 4 2 5 4l9 9c2 3 1 5-2 5H81c-8 0-13-3-13-9v-9Z" fill="#ffd447" stroke="#20304a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M58 88c6-7 39-7 45 0l3 44c-3 9-46 9-49 0l1-44Z" fill="#2f7df6" stroke="#20304a" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M71 94h21c4 0 7 3 7 7v17c0 5-4 8-9 8H72c-5 0-9-3-9-8v-17c0-4 3-7 8-7Z" fill="#7ed6ff" stroke="#20304a" stroke-width="3"/>
+          <path d="m82 99 3 6 7 1-5 5 1 8-6-3.5-6 3.5 1-8-5-5 7-1 3-6Z" fill="#ffd447" stroke="#20304a" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="56" y="123" width="50" height="11" rx="5.5" fill="#20304a"/>
+          <rect x="75" y="120" width="13" height="17" rx="4" fill="#ffd447" stroke="#20304a" stroke-width="2.6"/>
+          <circle cx="42" cy="62" r="10" fill="#ffd0a3" stroke="#20304a" stroke-width="4"/>
+          <circle cx="118" cy="62" r="10" fill="#ffd0a3" stroke="#20304a" stroke-width="4"/>
+          <circle cx="80" cy="57" r="38" fill="#ffd0a3" stroke="#20304a" stroke-width="4.5"/>
+          <path d="M47 48c4-25 22-33 39-32 18 1 29 15 29 33-13-6-22-15-28-21-9 11-23 16-40 20Z" fill="#1d3e52" stroke="#20304a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M42 46c2-24 19-36 40-36 21 0 37 13 38 36-12-8-19-14-21-20-15 11-34 14-57 20Z" fill="#2f7df6" stroke="#20304a" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M52 31c9-12 23-17 36-16" fill="none" stroke="#8ee6ff" stroke-width="4" stroke-linecap="round"/>
+          <path d="m82 18 10 0-4 7h7L84 38l3-9h-7l2-11Z" fill="#ffd447" stroke="#20304a" stroke-width="2.2" stroke-linejoin="round"/>
+          <ellipse cx="66" cy="62" rx="11" ry="13" fill="#fff" stroke="#20304a" stroke-width="3.4"/>
+          <ellipse cx="94" cy="62" rx="11" ry="13" fill="#fff" stroke="#20304a" stroke-width="3.4"/>
+          <circle cx="69" cy="64" r="5" fill="#20304a"/><circle cx="97" cy="64" r="5" fill="#20304a"/>
+          <circle cx="67.3" cy="62" r="1.8" fill="#fff"/><circle cx="95.3" cy="62" r="1.8" fill="#fff"/>
+          <path d="M55 47c4-3 10-3 15 0M90 47c5-3 11-3 15 0" fill="none" stroke="#20304a" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="54" cy="78" rx="7" ry="4" fill="#ff9b88" opacity=".62"/>
+          <ellipse cx="106" cy="78" rx="7" ry="4" fill="#ff9b88" opacity=".62"/>
+          <path d="M72 80c5 8 11 9 19 1" fill="none" stroke="#20304a" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M78 86c4 4 8 4 11 0" fill="#ff7e7e" opacity=".85"/>
+          <path d="M99 98c13 1 20 11 21 24" fill="none" stroke="#20304a" stroke-width="17" stroke-linecap="round"/>
+          <path d="M99 98c13 1 20 11 21 24" fill="none" stroke="#2f7df6" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="122" cy="122" r="9" fill="#ffd0a3" stroke="#20304a" stroke-width="4"/>
+          <path d="m124 119 23-28" fill="none" stroke="#b77a12" stroke-width="8" stroke-linecap="round"/>
+          <path d="m124 119 23-28" fill="none" stroke="#ffe26b" stroke-width="3.4" stroke-linecap="round"/>
+          <g transform="translate(148 89)">
+            <path d="m0-17 5 12 13 1-10 8 3 13L0 9l-11 8 3-13-10-8 13-1 5-12Z" fill="#7df4ff" stroke="#20304a" stroke-width="3" stroke-linejoin="round"/>
+            <circle r="4" fill="#fff"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="actor enemy-actor" id="enemyActor" data-bug="1">
+      <div class="enemy-plate">
+        <div class="enemy-meta">
+          <span><svg class="ic"><use href="#i-bug"/></svg>空指针虫</span>
+          <span id="enemyHpText">100 / 100</span>
+        </div>
+        <div class="hp-track"><span id="enemyHpFill"></span></div>
+      </div>
+      <div class="actor-art" id="enemyArt">
+        <div class="slash-fx" aria-hidden="true"></div>
+        <svg class="enemy-svg" viewBox="0 0 180 160" role="img" aria-label="BUG 敌人空指针虫">
+          <ellipse cx="90" cy="149" rx="55" ry="10" fill="#1d5b45" opacity=".2"/>
+          <g fill="none" stroke="#3b2c45" stroke-width="7" stroke-linecap="round">
+            <path d="M56 119c-15 7-20 15-24 23M52 101c-18 1-27 6-34 12M59 137c-11 4-18 7-25 8"/>
+            <path d="M124 119c15 7 20 15 24 23M128 101c18 1 27 6 34 12M121 137c11 4 18 7 25 8"/>
+          </g>
+          <g fill="var(--bug-accent)" stroke="#3b2c45" stroke-width="3">
+            <circle cx="31" cy="144" r="6"/><circle cx="34" cy="140" r="4"/>
+            <circle cx="149" cy="144" r="6"/><circle cx="146" cy="140" r="4"/>
+          </g>
+          <path d="M66 47c-9-20-18-25-25-28M114 47c9-20 18-25 25-28" fill="none" stroke="#3b2c45" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="41" cy="19" r="7" fill="var(--bug-accent)" stroke="#3b2c45" stroke-width="3"/>
+          <circle cx="139" cy="19" r="7" fill="var(--bug-accent)" stroke="#3b2c45" stroke-width="3"/>
+          <ellipse cx="90" cy="91" rx="57" ry="49" fill="var(--bug-body)" stroke="#3b2c45" stroke-width="4.5"/>
+          <ellipse cx="90" cy="108" rx="38" ry="28" fill="var(--bug-belly)" stroke="#3b2c45" stroke-width="3.6"/>
+          <circle cx="53" cy="70" r="8" fill="var(--bug-spot)"/><circle cx="124" cy="65" r="10" fill="var(--bug-spot)"/>
+          <circle cx="130" cy="89" r="6" fill="var(--bug-spot)"/><circle cx="47" cy="94" r="5" fill="var(--bug-spot)"/>
+          <circle cx="68" cy="77" r="14" fill="#fff" stroke="#3b2c45" stroke-width="3.5"/>
+          <circle cx="112" cy="77" r="14" fill="#fff" stroke="#3b2c45" stroke-width="3.5"/>
+          <circle cx="65" cy="80" r="6" fill="#2c2235"/><circle cx="109" cy="80" r="6" fill="#2c2235"/>
+          <circle cx="63.3" cy="78" r="2" fill="#fff"/><circle cx="107.3" cy="78" r="2" fill="#fff"/>
+          <path d="M52 59 79 68M128 59 101 68" fill="none" stroke="#3b2c45" stroke-width="4.6" stroke-linecap="round"/>
+          <path d="M76 102c8-8 20-8 28 0-3 12-25 12-28 0Z" fill="#71283b" stroke="#3b2c45" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="m82 100 5 8 4-8Z" fill="#fff"/>
+          <text class="bug-mark" id="bugMark" x="90" y="123">if</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="fx-layer" id="fxLayer"></div>
+  </main>
+
+  <section class="workbench" id="workbench" aria-label="C++ 代码工作台">
+    <div class="workbench-head">
+      <div class="mission-block">
+        <span class="mission-kicker">MISSION 01 · C++ 条件判断</span>
+        <h1>用正确的条件锁定 BUG</h1>
+        <p>观察变量值，选择表达式填入 if 后面的空位，再提交代码。</p>
+      </div>
+      <div class="workbench-actions">
+        <button class="soft-btn" id="hintBtn" type="button" aria-pressed="false">
+          <svg class="ic"><use href="#i-bulb"/></svg><span id="hintLabel">提示</span>
+        </button>
+        <button class="soft-btn" id="clearBtn" type="button">
+          <svg class="ic"><use href="#i-eraser"/></svg><span>清空空位</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="workspace-grid">
+      <section class="code-panel" id="codePanel" aria-label="main.cpp 代码">
+        <div class="panel-head code-head">
+          <span class="file-name"><svg class="ic"><use href="#i-code"/></svg>main.cpp</span>
+          <span class="lang-chip">C++17</span>
+        </div>
+        <div class="cpp-body" id="cppBody">
+          <div class="code-line"><span class="ln">1</span><span class="lc"><span class="tok-pre">#include &lt;iostream&gt;</span></span></div>
+          <div class="code-line"><span class="ln">2</span><span class="lc"><span class="tok-kw">using</span> <span class="tok-kw">namespace</span> std<span class="tok-punc">;</span></span></div>
+          <div class="code-line"><span class="ln">3</span><span class="lc"> </span></div>
+          <div class="code-line"><span class="ln">4</span><span class="lc"><span class="tok-kw">int</span> <span class="tok-type">main</span><span class="tok-punc">() {</span></span></div>
+          <div class="code-line"><span class="ln">5</span><span class="lc">    <span class="tok-kw">int</span> password <span class="tok-punc">=</span> <span class="tok-num">520</span><span class="tok-punc">;</span></span></div>
+          <div class="code-line"><span class="ln">6</span><span class="lc">    <span class="tok-kw">int</span> n <span class="tok-punc">=</span> <span class="tok-num">520</span><span class="tok-punc">;</span></span></div>
+          <div class="code-line"><span class="ln">7</span><span class="lc"> </span></div>
+          <div class="code-line target" id="targetLine"><span class="ln">8</span><span class="lc">    <span class="tok-kw">if</span> <span class="tok-punc">(</span><button class="code-slot" id="codeSlot" type="button" aria-label="选择要填入 if 条件的代码"><svg class="ic"><use href="#i-plus"/></svg><span>选择代码</span></button><span class="tok-punc">) {</span></span></div>
+          <div class="code-line"><span class="ln">9</span><span class="lc">        cout <span class="tok-punc">&lt;&lt;</span> <span class="tok-str">"BUG 已锁定！"</span><span class="tok-punc">;</span></span></div>
+          <div class="code-line"><span class="ln">10</span><span class="lc">        <span class="tok-kw">return</span> <span class="tok-num">0</span><span class="tok-punc">;</span></span></div>
+          <div class="code-line"><span class="ln">11</span><span class="lc">    <span class="tok-punc">}</span> <span class="tok-kw">else</span> <span class="tok-punc">{</span></span></div>
+          <div class="code-line"><span class="ln">12</span><span class="lc">        cout <span class="tok-punc">&lt;&lt;</span> <span class="tok-str">"密码错误"</span><span class="tok-punc">;</span></span></div>
+          <div class="code-line"><span class="ln">13</span><span class="lc">    <span class="tok-punc">}</span></span></div>
+          <div class="code-line"><span class="ln">14</span><span class="lc"><span class="tok-punc">}</span></span></div>
+        </div>
+      </section>
+
+      <section class="options-panel" id="optionsPanel" aria-label="代码块选项">
+        <div class="options-head">
+          <span class="options-title"><svg class="ic"><use href="#i-code"/></svg>候选代码块</span>
+          <span class="options-note">点击填入 if 空位</span>
+        </div>
+        <div class="options-list" id="optionsList">
+          <button class="code-option" type="button" data-option="equal" aria-pressed="false">
+            <span class="option-index">A</span>
+            <span class="option-copy"><code>n == password</code><small>比较两边是否相等</small></span>
+            <span class="option-mark" aria-hidden="true">1</span>
+          </button>
+          <button class="code-option" type="button" data-option="assign" aria-pressed="false">
+            <span class="option-index">B</span>
+            <span class="option-copy"><code>n = password</code><small>把右边赋值给左边</small></span>
+            <span class="option-mark" aria-hidden="true">2</span>
+          </button>
+          <button class="code-option" type="button" data-option="notEqual" aria-pressed="false">
+            <span class="option-index">C</span>
+            <span class="option-copy"><code>n != password</code><small>判断两边是否不相等</small></span>
+            <span class="option-mark" aria-hidden="true">3</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="workbench-foot">
+      <div class="feedback-bar" id="feedbackBar" role="status" aria-live="polite">
+        <svg class="ic"><use id="feedbackIcon" href="#i-info"/></svg>
+        <p id="feedbackText">先看变量值，再从右侧选择一个代码块填入 if 后面的空位。</p>
+      </div>
+      <button class="submit-btn" id="submitBtn" type="button">
+        <svg class="ic"><use href="#i-play"/></svg><span id="submitLabel">提交并运行</span>
+      </button>
+    </footer>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="resultModal" hidden aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+    <button class="modal-close" id="modalCloseBtn" type="button" title="关闭" aria-label="关闭结果窗口">
+      <svg class="ic"><use href="#i-x"/></svg>
+    </button>
+    <div class="modal-emblem"><svg class="ic"><use href="#i-sword"/></svg></div>
+    <span class="modal-kicker">关卡完成 · BUG 清除成功</span>
+    <h2 id="modalTitle">BUG 已清除！</h2>
+    <p id="modalText">n 和 password 都是 520，所以 n == password 的结果为 true，程序进入了正确的 if 分支。</p>
+    <div class="modal-code"><span class="kw">if</span> (<span class="answer">n == password</span>) <span class="ok">// true</span></div>
+    <div class="modal-stars" aria-label="获得三颗星">
+      <svg class="modal-star"><use href="#i-star"/></svg>
+      <svg class="modal-star"><use href="#i-star"/></svg>
+      <svg class="modal-star"><use href="#i-star"/></svg>
+    </div>
+    <div class="modal-rewards">
+      <span class="reward-chip blue"><svg class="ic"><use href="#i-code"/></svg>== 比较运算符</span>
+      <span class="reward-chip"><svg class="ic"><use href="#i-check"/></svg>条件判断</span>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-primary" id="modalRetryBtn" type="button">
+        <svg class="ic"><use href="#i-rotate"/></svg><span>再挑战一次</span>
+      </button>
+      <button class="modal-btn modal-secondary" id="modalViewBtn" type="button">
+        <svg class="ic"><use href="#i-code"/></svg><span>查看通关代码</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, REDUCED ? Math.max(25, ms * 0.35) : ms));
+
+  const OPTIONS = {
+    equal: { id: "equal", code: "n == password" },
+    assign: { id: "assign", code: "n = password" },
+    notEqual: { id: "notEqual", code: "n != password" }
+  };
+
+  const BASE_TIP = {
+    kind: "neutral",
+    icon: "info",
+    text: "先看变量值，再从右侧选择一个代码块填入 if 后面的空位。"
+  };
+  const HINT_TIP = {
+    kind: "hint",
+    icon: "bulb",
+    text: "小提示：= 是赋值，== 才是比较两边是否相等。先看看 n 和 password 的值。"
+  };
+
+  const state = {
+    filled: null,
+    busy: false,
+    solved: false,
+    modalOpen: false,
+    hintOpen: false,
+    enemyHp: 100,
+    enemyMaxHp: 100,
+    attempts: 0,
+    wrongAttempts: 0,
+    emptyAttempts: 0,
+    soundOn: true,
+    runId: 0,
+    feedback: { ...BASE_TIP },
+    lastTip: { ...BASE_TIP },
+    battleStatus: { kind: "idle", text: "等待提交代码" }
+  };
+
+  const dom = {
+    app: $("app"),
+    soundBtn: $("soundBtn"),
+    soundIcon: $("soundIcon"),
+    retryBtn: $("retryBtn"),
+    stage: $("stage"),
+    battleStatus: $("battleStatus"),
+    battleStatusText: $("battleStatusText"),
+    heroActor: $("heroActor"),
+    enemyActor: $("enemyActor"),
+    enemyHpText: $("enemyHpText"),
+    enemyHpFill: $("enemyHpFill"),
+    fxLayer: $("fxLayer"),
+    workbench: $("workbench"),
+    hintBtn: $("hintBtn"),
+    hintLabel: $("hintLabel"),
+    clearBtn: $("clearBtn"),
+    codePanel: $("codePanel"),
+    cppBody: $("cppBody"),
+    targetLine: $("targetLine"),
+    codeSlot: $("codeSlot"),
+    optionsList: $("optionsList"),
+    feedbackBar: $("feedbackBar"),
+    feedbackIcon: $("feedbackIcon"),
+    feedbackText: $("feedbackText"),
+    submitBtn: $("submitBtn"),
+    submitLabel: $("submitLabel"),
+    resultModal: $("resultModal"),
+    modalCloseBtn: $("modalCloseBtn"),
+    modalRetryBtn: $("modalRetryBtn"),
+    modalViewBtn: $("modalViewBtn")
+  };
+
+  const optionButtons = Array.from(dom.optionsList.querySelectorAll(".code-option"));
+  let audioCtx = null;
+  let modalTimer = null;
+  let classTimers = {};
+
+  function setNamedTimer(name, fn, ms) {
+    clearTimeout(classTimers[name]);
+    classTimers[name] = setTimeout(fn, ms);
+  }
+
+  function setIcon(useEl, name) {
+    useEl.setAttribute("href", "#i-" + name);
+  }
+
+  function setFeedback(kind, text, icon, remember) {
+    state.feedback = { kind, text, icon };
+    if (remember !== false) state.lastTip = { kind, text, icon };
+    renderFeedback();
+  }
+
+  function setBattleStatus(kind, text) {
+    state.battleStatus = { kind, text };
+    renderBattle();
+  }
+
+  function renderSlot() {
+    const option = state.filled ? OPTIONS[state.filled] : null;
+    dom.codeSlot.classList.toggle("filled", Boolean(option));
+    dom.codeSlot.classList.toggle("correct", Boolean(option && state.solved));
+    dom.codeSlot.classList.toggle(
+      "invalid",
+      Boolean(option && !state.solved && state.feedback.kind === "error")
+    );
+
+    if (option) {
+      dom.codeSlot.innerHTML = "<span>" + option.code + '</span><span class="slot-x" aria-hidden="true">x</span>';
+      dom.codeSlot.setAttribute("aria-label", "已填入 " + option.code + "，点击可清空空位");
+    } else {
+      dom.codeSlot.innerHTML = '<svg class="ic"><use href="#i-plus"/></svg><span>选择代码</span>';
+      dom.codeSlot.setAttribute("aria-label", "选择要填入 if 条件的代码");
+    }
+    dom.targetLine.classList.toggle("target", !state.solved);
+  }
+
+  function renderOptions() {
+    optionButtons.forEach((button) => {
+      const id = button.dataset.option;
+      const selected = state.filled === id;
+      button.classList.toggle("selected", selected);
+      button.classList.toggle("correct", Boolean(state.solved && id === "equal"));
+      button.classList.toggle(
+        "invalid",
+        Boolean(!state.solved && selected && state.feedback.kind === "error")
+      );
+      button.disabled = state.busy || state.solved;
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  function renderFeedback() {
+    dom.feedbackBar.className = "feedback-bar " + state.feedback.kind;
+    dom.feedbackText.textContent = state.feedback.text;
+    setIcon(dom.feedbackIcon, state.feedback.icon);
+  }
+
+  function renderBattle() {
+    const percent = Math.max(0, Math.min(100, (state.enemyHp / state.enemyMaxHp) * 100));
+    dom.enemyHpFill.style.width = percent + "%";
+    dom.enemyHpText.textContent = state.enemyHp + " / " + state.enemyMaxHp;
+    dom.battleStatus.className = "battle-status " + state.battleStatus.kind;
+    dom.battleStatusText.textContent = state.battleStatus.text;
+  }
+
+  function renderControls() {
+    const locked = state.busy || state.solved;
+    dom.codeSlot.disabled = locked;
+    dom.clearBtn.disabled = locked || !state.filled;
+    dom.hintBtn.disabled = locked;
+    dom.hintBtn.classList.toggle("active", state.hintOpen);
+    dom.hintBtn.setAttribute("aria-pressed", String(state.hintOpen));
+    dom.hintLabel.textContent = state.hintOpen ? "收起提示" : "提示";
+    dom.submitBtn.disabled = locked;
+    dom.submitBtn.classList.toggle("running", state.busy);
+    dom.submitBtn.classList.toggle("complete", state.solved && !state.busy);
+    dom.submitLabel.textContent = state.busy ? "运行中..." : state.solved ? "BUG 已清除" : "提交并运行";
+    setIcon(dom.soundIcon, state.soundOn ? "volume" : "volume-x");
+    const soundLabel = state.soundOn ? "关闭声音" : "开启声音";
+    dom.soundBtn.title = soundLabel;
+    dom.soundBtn.setAttribute("aria-label", soundLabel);
+  }
+
+  function renderCodePanelState() {
+    dom.codePanel.classList.toggle(
+      "error",
+      Boolean(!state.solved && state.feedback.kind === "error")
+    );
+    dom.codePanel.classList.toggle("success", Boolean(state.solved));
+    dom.targetLine.classList.toggle("error", Boolean(!state.solved && state.feedback.kind === "error"));
+    dom.targetLine.classList.toggle("success", Boolean(state.solved));
+  }
+
+  function renderAll() {
+    renderSlot();
+    renderOptions();
+    renderFeedback();
+    renderBattle();
+    renderControls();
+    renderCodePanelState();
+  }
+
+  function playSfx(kind) {
+    if (!state.soundOn) return;
+    try {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      if (!audioCtx) audioCtx = new AudioCtor();
+      if (audioCtx.state === "suspended") {
+        const resumed = audioCtx.resume();
+        if (resumed && resumed.catch) resumed.catch(() => {});
+      }
+      const now = audioCtx.currentTime + 0.01;
+
+      const tone = (freq, start, duration, type, volume, endFreq) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, now + start);
+        if (endFreq) {
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now + start);
+        gain.gain.exponentialRampToValueAtTime(volume || 0.04, now + start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + start + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + duration + 0.03);
+      };
+
+      if (kind === "select") {
+        tone(520, 0, 0.08, "sine", 0.035);
+        tone(690, 0.055, 0.09, "sine", 0.03);
+      } else if (kind === "clear") {
+        tone(310, 0, 0.09, "triangle", 0.035, 220);
+      } else if (kind === "hint") {
+        tone(620, 0, 0.1, "sine", 0.03);
+        tone(820, 0.08, 0.12, "sine", 0.03);
+      } else if (kind === "wrong") {
+        tone(190, 0, 0.14, "sawtooth", 0.035, 135);
+        tone(150, 0.11, 0.16, "triangle", 0.03, 110);
+      } else if (kind === "success") {
+        tone(523, 0, 0.14, "sine", 0.04);
+        tone(659, 0.09, 0.14, "sine", 0.04);
+        tone(784, 0.18, 0.2, "sine", 0.045);
+      } else if (kind === "slash") {
+        tone(940, 0, 0.16, "sawtooth", 0.045, 150);
+        tone(1500, 0.025, 0.09, "square", 0.018, 420);
+      } else if (kind === "victory") {
+        tone(523, 0, 0.12, "sine", 0.035);
+        tone(659, 0.09, 0.12, "sine", 0.035);
+        tone(784, 0.18, 0.12, "sine", 0.035);
+        tone(1047, 0.27, 0.28, "sine", 0.04);
+      } else if (kind === "reset") {
+        tone(390, 0, 0.09, "triangle", 0.025, 520);
+      }
+    } catch (_) {
+      // Sound is optional; gameplay remains fully usable when audio is unavailable.
+    }
+  }
+
+  function selectOption(id) {
+    if (state.busy || state.solved || !OPTIONS[id]) return;
+    state.filled = id;
+    state.hintOpen = false;
+    dom.enemyActor.classList.remove("taunting");
+    dom.stage.classList.remove("denied");
+    setFeedback(
+      "neutral",
+      "已填入 " + OPTIONS[id].code + "。确认没有问题后，点击「提交并运行」。",
+      "check"
+    );
+    setBattleStatus("ready", "代码就绪 · 等待运行");
+    renderAll();
+    playSfx("select");
+  }
+
+  function clearSlot() {
+    if (state.busy || state.solved) return;
+    state.filled = null;
+    state.hintOpen = false;
+    setFeedback(BASE_TIP.kind, BASE_TIP.text, BASE_TIP.icon);
+    setBattleStatus("idle", "等待提交代码");
+    renderAll();
+    playSfx("clear");
+  }
+
+  function toggleHint() {
+    if (state.busy || state.solved) return;
+    state.hintOpen = !state.hintOpen;
+    if (state.hintOpen) {
+      state.feedback = { ...HINT_TIP };
+      renderFeedback();
+    } else {
+      state.feedback = { ...state.lastTip };
+      renderFeedback();
+    }
+    renderControls();
+    renderSlot();
+    renderOptions();
+    renderCodePanelState();
+    playSfx("hint");
+  }
+
+  function replayClass(el, className) {
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+  }
+
+  function showWrongFeedback(id, message) {
+    state.hintOpen = false;
+    setFeedback("error", message, "alert");
+    setBattleStatus("warn", "条件不成立 · 再试一次");
+    renderAll();
+    replayClass(dom.codeSlot, "invalid");
+    const selectedButton = dom.optionsList.querySelector('.code-option[data-option="' + id + '"]');
+    if (selectedButton) replayClass(selectedButton, "invalid");
+    replayClass(dom.stage, "denied");
+    replayClass(dom.enemyActor, "taunting");
+    setNamedTimer("stageDenied", () => dom.stage.classList.remove("denied"), 500);
+    setNamedTimer("enemyTaunt", () => dom.enemyActor.classList.remove("taunting"), 640);
+  }
+
+  function floatText(text, leftPercent, topPercent, extraClass) {
+    const el = document.createElement("span");
+    el.className = "float-text" + (extraClass ? " " + extraClass : "");
+    el.textContent = text;
+    el.style.left = leftPercent + "%";
+    el.style.top = topPercent + "%";
+    dom.fxLayer.appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+
+  function burstEnemy() {
+    const stageRect = dom.stage.getBoundingClientRect();
+    const enemyRect = dom.enemyActor.getBoundingClientRect();
+    const cx = enemyRect.left + enemyRect.width * 0.5 - stageRect.left;
+    const cy = enemyRect.top + enemyRect.height * 0.42 - stageRect.top;
+    const colors = ["#7df4ff", "#ffe66d", "#ff7c66", "#ffffff", "#72e2ae", "#a987ff"];
+
+    for (let i = 0; i < 22; i += 1) {
+      const bit = document.createElement("span");
+      const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.36;
+      const distance = 56 + Math.random() * 76;
+      const size = 7 + Math.round(Math.random() * 7);
+      bit.className = "burst-bit";
+      bit.style.left = cx + "px";
+      bit.style.top = cy + "px";
+      bit.style.width = size + "px";
+      bit.style.height = size + "px";
+      bit.style.background = colors[i % colors.length];
+      bit.style.border = "1.5px solid rgba(32, 48, 74, .38)";
+      bit.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+      bit.style.setProperty("--dy", Math.sin(angle) * distance + "px");
+      bit.style.animationDelay = (Math.random() * 0.08).toFixed(2) + "s";
+      dom.fxLayer.appendChild(bit);
+      setTimeout(() => bit.remove(), 1050);
+    }
+  }
+
+  async function runVictory() {
+    const runId = ++state.runId;
+    state.busy = true;
+    state.solved = true;
+    state.hintOpen = false;
+    setFeedback(
+      "success",
+      "条件成立：520 == 520 的结果是 true，程序进入了 if 分支。",
+      "check"
+    );
+    setBattleStatus("charged", "条件成立 · 锁定 BUG");
+    replayClass(dom.stage, "charged");
+    renderAll();
+    playSfx("success");
+
+    await wait(350);
+    if (runId !== state.runId) return;
+    dom.heroActor.classList.add("advancing", "powered");
+    setBattleStatus("attack", "小码正在出击");
+
+    await wait(310);
+    if (runId !== state.runId) return;
+    replayClass(dom.heroActor, "attacking");
+    replayClass(dom.stage, "strike");
+    replayClass(dom.enemyActor, "slashed");
+    dom.enemyActor.classList.add("hit");
+    floatText("TRUE", 34, 33, "truth");
+    floatText("-999", 73, 37, "power");
+    burstEnemy();
+    state.enemyHp = 0;
+    renderBattle();
+    playSfx("slash");
+
+    await wait(360);
+    if (runId !== state.runId) return;
+    dom.enemyActor.classList.add("defeated");
+    dom.heroActor.classList.remove("attacking");
+    setFeedback("success", "运行成功！条件判断正确，BUG 已经被小码斩杀。", "check");
+    setBattleStatus("victory", "BUG 已清除");
+
+    await wait(500);
+    if (runId !== state.runId) return;
+    state.busy = false;
+    renderAll();
+    playSfx("victory");
+    openModal();
+  }
+
+  async function submitAnswer() {
+    if (state.busy || state.solved) return false;
+    state.attempts += 1;
+    state.hintOpen = false;
+
+    if (!state.filled) {
+      state.emptyAttempts += 1;
+      setFeedback("error", "空位还是空的。先选择一个代码块，再提交运行。", "alert");
+      setBattleStatus("warn", "if 空位还没有代码");
+      renderAll();
+      replayClass(dom.codeSlot, "invalid");
+      replayClass(dom.stage, "denied");
+      replayClass(dom.enemyActor, "taunting");
+      playSfx("wrong");
+      setNamedTimer("stageDenied", () => dom.stage.classList.remove("denied"), 500);
+      setNamedTimer("enemyTaunt", () => dom.enemyActor.classList.remove("taunting"), 640);
+      return false;
+    }
+
+    if (state.filled === "assign") {
+      state.wrongAttempts += 1;
+      showWrongFeedback(
+        "assign",
+        "n = password 是赋值，不是比较。这里要判断两边是否相等，应该使用 ==。"
+      );
+      playSfx("wrong");
+      return false;
+    }
+
+    if (state.filled === "notEqual") {
+      state.wrongAttempts += 1;
+      showWrongFeedback(
+        "notEqual",
+        "n != password 表示两边不相等。但 n 和 password 都是 520，这个条件不成立。"
+      );
+      playSfx("wrong");
+      return false;
+    }
+
+    await runVictory();
+    return true;
+  }
+
+  function openModal() {
+    if (state.modalOpen) return;
+    clearTimeout(modalTimer);
+    state.modalOpen = true;
+    dom.resultModal.hidden = false;
+    dom.resultModal.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => dom.resultModal.classList.add("show"));
+  }
+
+  function closeModal() {
+    if (!state.modalOpen) return;
+    state.modalOpen = false;
+    dom.resultModal.classList.remove("show");
+    dom.resultModal.setAttribute("aria-hidden", "true");
+    clearTimeout(modalTimer);
+    modalTimer = setTimeout(() => {
+      if (!state.modalOpen) dom.resultModal.hidden = true;
+    }, 210);
+  }
+
+  function resetGame() {
+    state.runId += 1;
+    clearTimeout(modalTimer);
+    Object.values(classTimers).forEach((timer) => clearTimeout(timer));
+    classTimers = {};
+
+    state.filled = null;
+    state.busy = false;
+    state.solved = false;
+    state.modalOpen = false;
+    state.hintOpen = false;
+    state.enemyHp = state.enemyMaxHp;
+    state.attempts = 0;
+    state.wrongAttempts = 0;
+    state.emptyAttempts = 0;
+    state.feedback = { ...BASE_TIP };
+    state.lastTip = { ...BASE_TIP };
+    state.battleStatus = { kind: "idle", text: "等待提交代码" };
+
+    dom.resultModal.classList.remove("show");
+    dom.resultModal.hidden = true;
+    dom.resultModal.setAttribute("aria-hidden", "true");
+    dom.stage.classList.remove("charged", "denied", "strike");
+    dom.heroActor.classList.add("no-transition");
+    dom.heroActor.classList.remove("advancing", "powered", "attacking");
+    dom.enemyActor.classList.remove("hit", "slashed", "taunting", "defeated", "spawning");
+    dom.fxLayer.innerHTML = "";
+    void dom.heroActor.offsetWidth;
+    requestAnimationFrame(() => dom.heroActor.classList.remove("no-transition"));
+    replayClass(dom.enemyActor, "spawning");
+    setNamedTimer("enemySpawn", () => dom.enemyActor.classList.remove("spawning"), 540);
+
+    renderAll();
+    playSfx("reset");
+  }
+
+  optionButtons.forEach((button) => {
+    button.addEventListener("click", () => selectOption(button.dataset.option));
+  });
+  dom.codeSlot.addEventListener("click", clearSlot);
+  dom.clearBtn.addEventListener("click", clearSlot);
+  dom.hintBtn.addEventListener("click", toggleHint);
+  dom.submitBtn.addEventListener("click", () => {
+    submitAnswer().catch(() => {});
+  });
+  dom.retryBtn.addEventListener("click", resetGame);
+  dom.modalRetryBtn.addEventListener("click", resetGame);
+  dom.modalCloseBtn.addEventListener("click", closeModal);
+  dom.modalViewBtn.addEventListener("click", closeModal);
+  dom.resultModal.addEventListener("click", (event) => {
+    if (event.target === dom.resultModal) closeModal();
+  });
+  dom.soundBtn.addEventListener("click", () => {
+    state.soundOn = !state.soundOn;
+    renderControls();
+    if (state.soundOn) playSfx("select");
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && state.modalOpen) {
+      closeModal();
+      return;
+    }
+    if (state.busy || state.solved || state.modalOpen) return;
+    if (event.key === "1") selectOption("equal");
+    else if (event.key === "2") selectOption("assign");
+    else if (event.key === "3") selectOption("notEqual");
+    else if (event.key === "Backspace" || event.key === "Delete") {
+      if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
+      clearSlot();
+    }
+  });
+
+  renderAll();
+
+  window.__cppBugHero = {
+    state,
+    options: OPTIONS,
+    selectOption,
+    clearSlot,
+    toggleHint,
+    submitAnswer,
+    resetGame,
+    openModal,
+    closeModal
+  };
+})();
+</script>
+</body>
+</html>

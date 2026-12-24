@@ -1,0 +1,204 @@
+{
+  "ok": true,
+  "checks": [
+    "page fits the 1280x800 desktop viewport",
+    "full C++ program and three options are visible without inner scrolling",
+    "single C++ challenge is initialized",
+    "cartoon hero and bug artwork are rendered",
+    "empty submission is blocked with kid-friendly feedback",
+    "clicking a code option fills the if slot",
+    "assignment operator is rejected with a targeted explanation",
+    "hint button explains the difference between = and ==",
+    "clicking the filled slot clears it",
+    "correct submission starts the hero attack animation",
+    "correct if condition kills the bug and opens the result modal",
+    "viewing the cleared code closes the modal without resetting victory",
+    "retry button resets the complete challenge",
+    "!= option is rejected because 520 != 520 is false",
+    "top-bar retry restores the initial state",
+    "sound control toggles cleanly",
+    "reset layout remains inside the desktop viewport",
+    "no browser runtime or console errors"
+  ],
+  "layouts": [
+    {
+      "label": "desktop-1280-initial",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "documentScrollWidth": 1280,
+      "documentScrollHeight": 800,
+      "bodyScrollWidth": 1280,
+      "bodyScrollHeight": 800,
+      "codeBodyClientHeight": 282,
+      "codeBodyScrollHeight": 282,
+      "optionsClientHeight": 273,
+      "optionsScrollHeight": 273,
+      "offenders": [],
+      "clippedText": [],
+      "keyRects": {
+        "topbar": {
+          "left": 16,
+          "right": 1264,
+          "top": 10,
+          "bottom": 68,
+          "width": 1248,
+          "height": 58
+        },
+        "stage": {
+          "left": 16,
+          "right": 1264,
+          "top": 78,
+          "bottom": 326,
+          "width": 1248,
+          "height": 248
+        },
+        "workbench": {
+          "left": 16,
+          "right": 1264,
+          "top": 336,
+          "bottom": 790,
+          "width": 1248,
+          "height": 454
+        },
+        "codePanel": {
+          "left": 29,
+          "right": 843,
+          "top": 415,
+          "bottom": 733,
+          "width": 814,
+          "height": 318
+        },
+        "optionsPanel": {
+          "left": 853,
+          "right": 1251,
+          "top": 415,
+          "bottom": 733,
+          "width": 398,
+          "height": 318
+        },
+        "codeSlot": {
+          "left": 125,
+          "right": 247,
+          "top": 587,
+          "bottom": 612,
+          "width": 122,
+          "height": 25
+        },
+        "submitBtn": {
+          "left": 1083,
+          "right": 1251,
+          "top": 741,
+          "bottom": 777,
+          "width": 168,
+          "height": 36
+        },
+        "enemy": {
+          "left": 882,
+          "right": 1020,
+          "top": 162,
+          "bottom": 315,
+          "width": 138,
+          "height": 153
+        },
+        "hero": {
+          "left": 224,
+          "right": 359,
+          "top": 140,
+          "bottom": 317,
+          "width": 134,
+          "height": 177
+        }
+      }
+    },
+    {
+      "label": "desktop-1280-reset",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "documentScrollWidth": 1280,
+      "documentScrollHeight": 800,
+      "bodyScrollWidth": 1280,
+      "bodyScrollHeight": 800,
+      "codeBodyClientHeight": 282,
+      "codeBodyScrollHeight": 282,
+      "optionsClientHeight": 273,
+      "optionsScrollHeight": 273,
+      "offenders": [],
+      "clippedText": [],
+      "keyRects": {
+        "topbar": {
+          "left": 16,
+          "right": 1264,
+          "top": 10,
+          "bottom": 68,
+          "width": 1248,
+          "height": 58
+        },
+        "stage": {
+          "left": 16,
+          "right": 1264,
+          "top": 78,
+          "bottom": 326,
+          "width": 1248,
+          "height": 248
+        },
+        "workbench": {
+          "left": 16,
+          "right": 1264,
+          "top": 336,
+          "bottom": 790,
+          "width": 1248,
+          "height": 454
+        },
+        "codePanel": {
+          "left": 29,
+          "right": 843,
+          "top": 415,
+          "bottom": 733,
+          "width": 814,
+          "height": 318
+        },
+        "optionsPanel": {
+          "left": 853,
+          "right": 1251,
+          "top": 415,
+          "bottom": 733,
+          "width": 398,
+          "height": 318
+        },
+        "codeSlot": {
+          "left": 125,
+          "right": 247,
+          "top": 587,
+          "bottom": 612,
+          "width": 122,
+          "height": 25
+        },
+        "submitBtn": {
+          "left": 1083,
+          "right": 1251,
+          "top": 741,
+          "bottom": 777,
+          "width": 168,
+          "height": 36
+        },
+        "enemy": {
+          "left": 882,
+          "right": 1020,
+          "top": 162,
+          "bottom": 315,
+          "width": 138,
+          "height": 153
+        },
+        "hero": {
+          "left": 224,
+          "right": 359,
+          "top": 140,
+          "bottom": 317,
+          "width": 134,
+          "height": 177
+        }
+      }
+    }
+  ],
+  "runtimeErrors": []
+}
